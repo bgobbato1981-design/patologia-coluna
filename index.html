@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patologia da Coluna - Apresentação Completa</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/black.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1; --primary-dark: #4f46e5; --primary-light: #818cf8;
+            --secondary: #ec4899; --accent: #06b6d4; --success: #10b981;
+            --warning: #f59e0b; --danger: #ef4444; --dark: #0f172a;
+            --dark-light: #1e293b; --gray: #64748b; --light: #f1f5f9; --white: #ffffff;
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            --gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--gradient-dark); }
+        .reveal { font-family: 'Inter', sans-serif; font-size: 28px; color: var(--light); }
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Montserrat', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 0.5em; }
+        .reveal h1 { font-size: 2.2em; line-height: 1.1; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .reveal h2 { font-size: 1.7em; color: var(--white); }
+        .reveal h3 { font-size: 1.3em; color: var(--primary-light); }
+        .reveal h4 { font-size: 1.1em; color: var(--accent); }
+        .reveal p { line-height: 1.7; opacity: 0.9; }
+        .reveal ul { margin-left: 1.5em; }
+        .reveal li { margin: 0.5em 0; }
+        .glass-card { background: var(--gradient-glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 2em; box-shadow: var(--shadow-lg); }
+        .gradient-box { background: var(--gradient-primary); border-radius: 20px; padding: 2em; color: var(--white); box-shadow: var(--shadow-lg); }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1em; margin: 1.5em 0; }
+        .stat-card { background: var(--dark-light); border-radius: 20px; padding: 1.5em; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+        .stat-card .number { font-family: 'Montserrat', sans-serif; font-size: 2.5em; font-weight: 900; color: var(--white); line-height: 1; }
+        .stat-card .label { font-size: 0.8em; color: var(--gray); font-weight: 500; text-transform: uppercase; }
+        .modern-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 1em 0; font-size: 0.8em; }
+        .modern-table th { background: var(--gradient-primary); color: var(--white); padding: 1em; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 0.85em; }
+        .modern-table th:first-child { border-radius: 12px 0 0 0; }
+        .modern-table th:last-child { border-radius: 0 12px 0 0; }
+        .modern-table td { padding: 0.8em; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .modern-table tr:hover td { background: rgba(99, 102, 241, 0.1); }
+        .badge { display: inline-block; padding: 0.4em 1em; border-radius: 50px; font-size: 0.75em; font-weight: 700; text-transform: uppercase; }
+        .badge-success { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid var(--success); }
+        .badge-warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); border: 1px solid var(--warning); }
+        .badge-info { background: rgba(6, 182, 212, 0.2); color: var(--accent); border: 1px solid var(--accent); }
+        .callout { padding: 1.5em; border-radius: 16px; margin: 1em 0; border-left: 4px solid; }
+        .callout-info { background: rgba(6, 182, 212, 0.1); border-left-color: var(--accent); }
+        .callout-success { background: rgba(16, 185, 129, 0.1); border-left-color: var(--success); }
+        .callout-warning { background: rgba(245, 158, 11, 0.1); border-left-color: var(--warning); }
+        .icon-list { list-style: none; padding: 0; }
+        .icon-list li { margin: 0.8em 0; padding-left: 2em; position: relative; }
+        .icon-list li::before { content: '\f061'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; left: 0; color: var(--primary-light); }
+        .text-small { font-size: 0.75em; }
+        .text-muted { opacity: 0.6; }
+        .mt-2 { margin-top: 2em; }
+        .slide-footer { position: fixed; bottom: 20px; right: 30px; font-size: 0.6em; opacity: 0.4; }
+        .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1em; margin: 1.5em 0; }
+        .comparison-card { background: var(--dark-light); border-radius: 20px; padding: 1.5em; border: 2px solid rgba(255,255,255,0.05); }
+        .comparison-card.featured { border-color: var(--primary); background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(236, 72, 153, 0.1) 100%); }
+        .comparison-card h4 { font-family: 'Montserrat', sans-serif; font-size: 1.2em; margin-bottom: 0.5em; color: var(--white); }
+        .comparison-card p { font-size: 0.85em; opacity: 0.8; }
+        .section-divider { background: var(--gradient-primary); border-radius: 20px; padding: 2em; margin: 1em 0; }
+        .progress-indicator { display: flex; justify-content: center; gap: 0.5em; margin-top: 1em; }
+        .progress-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gray); opacity: 0.3; }
+        .progress-dot.active { background: var(--primary); opacity: 1; }
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        @media (max-width: 768px) { .two-column { grid-template-columns: 1fr; } }
+        .highlight { color: var(--primary-light); font-weight: 700; }
+        .emoji { font-size: 1.5em; margin-right: 0.3em; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- === CAPA GERAL === -->
+            <section data-background-gradient="linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)">
+                <div style="width: 120px; height: 120px; background: var(--gradient-primary); border-radius: 24px; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5em; box-shadow: var(--shadow-glow);">
+                    <i class="fas fa-spine" style="font-size: 4em; color: white;"></i>
+                </div>
+                <h1>Patologia da Coluna</h1>
+                <h2 style="color: var(--primary-light); font-weight: 600; margin-top: 0.5em;">Escoliose • Cifose • Hérnia de Disco</h2>
+                <div class="glass-card" style="display: inline-block; margin-top: 2em; padding: 1em 2em;">
+                    <p class="text-small text-muted"><i class="fas fa-user-md"></i> Dr. Bruno Gobbato • Ortopedia</p>
+                    <p class="text-small text-muted" style="margin-top: 0.5em;"><i class="fas fa-graduation-cap"></i> Material para Alunos</p>
+                </div>
+                <div class="progress-indicator">
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                </div>
+            </section>
+
+            <!-- === ÍNDICE === -->
+            <section>
+                <h2><i class="fas fa-list"></i> Conteúdo</h2>
+                <div class="glass-card">
+                    <div class="two-column">
+                        <div>
+                            <h4 style="color: var(--primary);"><i class="fas fa-book-open"></i> Parte 1: Escoliose</h4>
+                            <ul class="text-small">
+                                <li>Definição e epidemiologia</li>
+                                <li>Classificação</li>
+                                <li>Diagnóstico</li>
+                                <li>Tratamento</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--secondary);"><i class="fas fa-book-open"></i> Parte 2: Cifose</h4>
+                            <ul class="text-small">
+                                <li>Cifose de Scheuermann</li>
+                                <li>Diagnóstico diferencial</li>
+                                <li>Classificação</li>
+                                <li>Tratamento</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent);"><i class="fas fa-book-open"></i> Parte 3: Hérnia de Disco</h4>
+                            <ul class="text-small">
+                                <li>Anatomia e fisiopatologia</li>
+                                <li>Classificação</li>
+                                <li>Diagnóstico</li>
+                                <li>Tratamento</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--success);"><i class="fas fa-book-open"></i> Parte 4: Comparação</h4>
+                            <ul class="text-small">
+                                <li>Quadro comparativo</li>
+                                <li>Diagnóstico diferencial</li>
+                                <li>Algoritmo decisional</li>
+                                <li>Referências</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PARTE 1: ESCOLIOSE ==================== -->
+            <section>
+                <div class="section-divider">
+                    <h2 style="color: white; margin: 0;"><i class="fas fa-wave-square"></i> Parte 1: Escoliose</h2>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-info-circle"></i> Definição</h3>
+                <div class="glass-card">
+                    <p><strong>Escoliose</strong> é uma deformidade tridimensional da coluna vertebral caracterizada por:</p>
+                    <ul class="icon-list">
+                        <li>Curvatura lateral > 10° no plano coronal</li>
+                        <li>Rotação vertebral associada</li>
+                        <li>Alteração nas 3 dimensões (coronal, sagital, axial)</li>
+                    </ul>
+                    <div class="callout callout-info mt-2">
+                        <strong><i class="fas fa-lightbulb"></i> Ponto-chave:</strong> Não é apenas uma curvatura lateral - há sempre componente rotacional associado!
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-chart-bar"></i> Epidemiologia</h3>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="number">2-3%</div>
+                        <div class="label">Prevalência geral</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">F > M</div>
+                        <div class="label">Proporção (4:1)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">10-18°</div>
+                        <div class="label">Idade pico</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">10°</div>
+                        <div class="label">Limiar diagnóstico</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-sitemap"></i> Classificação</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4><i class="fas fa-minus-circle" style="color: var(--accent);"></i> Não Estrutural</h4>
+                        <ul class="text-small">
+                            <li>• Postural</li>
+                            <li>• Compensatória (discrepância MMII)</li>
+                            <li>• Antálgica</li>
+                            <li>• <strong>Reversível</strong></li>
+                        </ul>
+                    </div>
+                    <div class="comparison-card featured">
+                        <h4><i class="fas fa-plus-circle" style="color: var(--primary);"></i> Estrutural</h4>
+                        <ul class="text-small">
+                            <li>• Idiopática (80%)</li>
+                            <li>• Congênita</li>
+                            <li>• Neuromuscular</li>
+                            <li>• <strong>Irreversível</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-ruler"></i> Classificação de King</h3>
+                <div class="glass-card">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Características</th>
+                                <th>Frequência</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>I</strong></td>
+                                <td>Torácica S > T</td>
+                                <td>5%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>II</strong></td>
+                                <td>Torácica T > S</td>
+                                <td>35%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>III</strong></td>
+                                <td>Torácica, S não estrutural</td>
+                                <td>30%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IV</strong></td>
+                                <td>Torácica longa</td>
+                                <td>20%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>V</strong></td>
+                                <td>Dupla curva torácica</td>
+                                <td>10%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-stethoscope"></i> Diagnóstico</h3>
+                <div class="two-column">
+                    <div class="glass-card">
+                        <h4><i class="fas fa-user-injured"></i> Clínico</h4>
+                        <ul class="text-small">
+                            <li>• Teste de Adams (flexão anterior)</li>
+                            <li>• Gibosidade costal/lombar</li>
+                            <li>• Assimetria de ombros/quadril</li>
+                            <li>• Desvio da linha média</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card">
+                        <h4><i class="fas fa-x-ray"></i> Imagem</h4>
+                        <ul class="text-small">
+                            <li>• RX coluna total (AP e perfil)</li>
+                            <li>• Método de Cobb</li>
+                            <li>• Classificação de Risser</li>
+                            <li>• RM (se atípico/neurológico)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-procedures"></i> Tratamento</h3>
+                <div class="glass-card">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Ângulo Cobb</th>
+                                <th>Conduta</th>
+                                <th>Frequência</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>< 20°</td>
+                                <td>Observação</td>
+                                <td>4-6 meses</td>
+                            </tr>
+                            <tr>
+                                <td>20-40°</td>
+                                <td>Órtese (colete)</td>
+                                <td>23h/dia</td>
+                            </tr>
+                            <tr>
+                                <td>> 40-50°</td>
+                                <td>Cirurgia</td>
+                                <td>Artrodese + instrumentação</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="callout callout-warning mt-2">
+                        <strong><i class="fas fa-exclamation-triangle"></i> Atenção:</strong> Curvas > 50° progridem mesmo após maturidade esquelética!
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PARTE 2: CIFOSE ==================== -->
+            <section>
+                <div class="section-divider">
+                    <h2 style="color: white; margin: 0;"><i class="fas fa-arch"></i> Parte 2: Cifose de Scheuermann</h2>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-info-circle"></i> Definição</h3>
+                <div class="glass-card">
+                    <p><strong>Doença de Scheuermann</strong> é uma osteocondrose vertebral que causa cifose torácica estrutural rígida.</p>
+                    <div class="stat-grid mt-2">
+                        <div class="stat-card">
+                            <div class="number">> 45°</div>
+                            <div class="label">Cifose patológica</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">0.4-8%</div>
+                            <div class="label">Prevalência</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="number">M > F</div>
+                            <div class="label">Proporção</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-microscope"></i> Critérios Diagnósticos</h3>
+                <div class="glass-card">
+                    <p class="highlight">Necessário ≥ 3 vértebras adjacentes com:</p>
+                    <ul class="icon-list mt-2">
+                        <li><strong>Wedging</strong> vertebral ≥ 5°</li>
+                        <li><strong>Irregularidades</strong> das placas terminais</li>
+                        <li><strong>Nódulos de Schmorl</strong> (hérnia discal intra-esponjosa)</li>
+                        <li><strong>Estreitamento</strong> discal</li>
+                    </ul>
+                    <div class="callout callout-success mt-2">
+                        <strong><i class="fas fa-check-circle"></i> Diagnóstico:</strong> Cifose torácica > 45° + 3 vértebras com wedging ≥ 5°
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-layer-group"></i> Classificação de Sorenson</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card featured">
+                        <h4><i class="fas fa-thorax"></i> Tipo I (Torácica)</h4>
+                        <ul class="text-small">
+                            <li>• Vértice T7-T9</li>
+                            <li>• Mais comum</li>
+                            <li>• Meninos</li>
+                            <li>• Mais dolorosa</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-card">
+                        <h4><i class="fas fa-low-vision"></i> Tipo II (Toracolombar)</h4>
+                        <ul class="text-small">
+                            <li>• Vértice T10-L2</li>
+                            <li>• Menos comum</li>
+                            <li>• Meninas</li>
+                            <li>• Postural associada</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-procedures"></i> Tratamento</h3>
+                <div class="glass-card">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Cifose</th>
+                                <th>Tratamento</th>
+                                <th>Observações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>< 60°</td>
+                                <td>Fisioterapia</td>
+                                <td>Extensores dorsais</td>
+                            </tr>
+                            <tr>
+                                <td>60-80°</td>
+                                <td>Órtese (TLSO)</td>
+                                <td>Risser 0-2</td>
+                            </tr>
+                            <tr>
+                                <td>> 80°</td>
+                                <td>Cirurgia</td>
+                                <td>Artrodese posterior</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ==================== PARTE 3: HÉRNIA DE DISCO ==================== -->
+            <section>
+                <div class="section-divider">
+                    <h2 style="color: white; margin: 0;"><i class="fas fa-circle-notch"></i> Parte 3: Hérnia de Disco</h2>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-dna"></i> Anatomia do Disco</h3>
+                <div class="glass-card">
+                    <div class="two-column">
+                        <div>
+                            <h4>Anel Fibroso</h4>
+                            <ul class="text-small">
+                                <li>• Fibras colágenas concêntricas</li>
+                                <li>• Resistência à tração</li>
+                                <li>• Contém o núcleo</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Núcleo Pulposo</h4>
+                            <ul class="text-small">
+                                <li>• 80% água (jovem)</li>
+                                <li>• Proteoglicanos</li>
+                                <li>• Absorção de impacto</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="callout callout-info mt-2">
+                        <strong><i class="fas fa-tint"></i> Desidratação:</strong> Com envelhecimento, conteúdo hídrico cai para ~70% → degeneração
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-exclamation-triangle"></i> Fisiopatologia</h3>
+                <div class="glass-card">
+                    <ol class="text-small" style="margin-left: 1.5em;">
+                        <li><strong>Degeneração discal</strong> - Perda hidratação</li>
+                        <li><strong>Fissuração</strong> do anel fibroso</li>
+                        <li><strong>Extrusão</strong> do núcleo pulposo</li>
+                        <li><strong>Compressão</strong> radicular/medular</li>
+                        <li><strong>Inflamação</strong> química (TNF-α, IL-1)</li>
+                    </ol>
+                    <div class="callout callout-warning mt-2">
+                        <strong><i class="fas fa-flask"></i> Importante:</strong> Dor nem sempre correlaciona com tamanho da hérnia! Componente inflamatório é crucial.
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-map"></i> Classificação (Modic)</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4><i class="fas fa-dot-circle"></i> Protrusão</h4>
+                        <p class="text-small">Base maior que o topo. Anel íntegro.</p>
+                    </div>
+                    <div class="comparison-card featured">
+                        <h4><i class="fas fa-circle"></i> Extrusão</h4>
+                        <p class="text-small">Topo maior que base. Anel rompido.</p>
+                    </div>
+                    <div class="comparison-card">
+                        <h4><i class="fas fa-random"></i> Sequestro</h4>
+                        <p class="text-small">Fragmento livre no canal.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-stethoscope"></i> Diagnóstico</h3>
+                <div class="two-column">
+                    <div class="glass-card">
+                        <h4><i class="fas fa-user-injured"></i> Clínico</h4>
+                        <ul class="text-small">
+                            <li>• Teste de Lasègue</li>
+                            <li>• Déficit motor/sensitivo</li>
+                            <li>• Reflexos abolidos</li>
+                            <li>• Distribuição dermatomal</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card">
+                        <h4><i class="fas fa-mri"></i> Imagem</h4>
+                        <ul class="text-small">
+                            <li>• <strong>RM</strong> (padrão-ouro)</li>
+                            <li>• TC (se contraindicação RM)</li>
+                            <li>• RX (descartar outras)</li>
+                            <li>• Mielografia (raro)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-procedures"></i> Tratamento</h3>
+                <div class="glass-card">
+                    <h4><i class="fas fa-pills"></i> Conservador (90% dos casos)</h4>
+                    <ul class="icon-list">
+                        <li>• AINEs + analgésicos</li>
+                        <li>• Relaxantes musculares</li>
+                        <li>• Fisioterapia</li>
+                        <li>• Infiltrações (se refratário)</li>
+                    </ul>
+                    <h4 class="mt-2"><i class="fas fa-syringe"></i> Cirúrgico (10%)</h4>
+                    <ul class="icon-list">
+                        <li>• Síndrome da cauda equina (URGÊNCIA)</li>
+                        <li>• Déficit motor progressivo</li>
+                        <li>• Dor refratária > 6-12 semanas</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ==================== PARTE 4: COMPARAÇÃO ==================== -->
+            <section>
+                <div class="section-divider">
+                    <h2 style="color: white; margin: 0;"><i class="fas fa-balance-scale"></i> Parte 4: Comparação</h2>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-table"></i> Quadro Comparativo</h3>
+                <div class="glass-card">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Escoliose</th>
+                                <th>Cifose</th>
+                                <th>Hérnia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Plano</strong></td>
+                                <td>Coronal + Rotação</td>
+                                <td>Sagital</td>
+                                <td>Sagital</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Idade</strong></td>
+                                <td>10-18 anos</td>
+                                <td>12-17 anos</td>
+                                <td>30-50 anos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sexo</strong></td>
+                                <td>F > M (4:1)</td>
+                                <td>M > F</td>
+                                <td>Igual</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dor</strong></td>
+                                <td>Variable</td>
+                                <td>Comum</td>
+                                <td>Sempre</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Diagnóstico</strong></td>
+                                <td>RX Cobb</td>
+                                <td>RX wedging</td>
+                                <td>RM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-project-diagram"></i> Algoritmo Diagnóstico</h3>
+                <div class="glass-card">
+                    <div style="text-align: left; font-size: 0.8em;">
+                        <p><strong>1. Avaliação Clínica</strong></p>
+                        <ul class="text-small">
+                            <li>• História (idade, dor, progressão)</li>
+                            <li>• Exame físico ( Adams, Lasègue, déficit)</li>
+                        </ul>
+                        <p class="mt-2"><strong>2. Imagem Inicial</strong></p>
+                        <ul class="text-small">
+                            <li>• RX coluna total (AP + perfil)</li>
+                            <li>• Medir ângulos (Cobb, cifose)</li>
+                        </ul>
+                        <p class="mt-2"><strong>3. Imagem Avançada (se indicado)</strong></p>
+                        <ul class="text-small">
+                            <li>• RM (suspeita neural/hérnia)</li>
+                            <li>• TC (avaliação óssea detalhada)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3><i class="fas fa-book"></i> Referências</h3>
+                <div class="glass-card">
+                    <ul class="text-small">
+                        <li>• <strong>Sociedade Brasileira de Ortopedia</strong> - Diretrizes Coluna 2024</li>
+                        <li>• <strong>SRS (Scoliosis Research Society)</strong> - Guidelines</li>
+                        <li>• <strong>Modic MT</strong> - Herniated Disc Classification</li>
+                        <li>• <strong>King HA</strong> - Classification of Scoliosis</li>
+                        <li>• <strong>Sorenson KH</strong> - Scheuermann Disease</li>
+                    </ul>
+                    <div class="callout callout-info mt-2">
+                        <strong><i class="fas fa-graduation-cap"></i> Material Didático</strong><br>
+                        Dr. Bruno Gobbato • Ortopedia e Traumatologia<br>
+                        CRM-SC 15190
+                    </div>
+                </div>
+            </section>
+
+            <!-- === ENCERRAMENTO === -->
+            <section data-background-gradient="linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)">
+                <div style="width: 100px; height: 100px; background: var(--gradient-primary); border-radius: 24px; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5em; box-shadow: var(--shadow-glow);">
+                    <i class="fas fa-check" style="font-size: 3.5em; color: white;"></i>
+                </div>
+                <h2 style="color: var(--white);">Apresentação Completa</h2>
+                <p class="text-muted">Patologia da Coluna Vertebral</p>
+                <div class="glass-card" style="display: inline-block; margin-top: 2em; padding: 1em 2em;">
+                    <p class="text-small"><i class="fas fa-envelope"></i> Dúvidas? Entre em contato</p>
+                    <p class="text-small text-muted" style="margin-top: 0.5em;">Dr. Bruno Gobbato • Ortopedia</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            showSlideNumber: 'all',
+            controls: true,
+            progress: true,
+            center: true,
+            transition: 'slide',
+            backgroundTransition: 'fade',
+            width: 1280,
+            height: 720,
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 2.0
+        });
+    </script>
+</body>
+</html>
